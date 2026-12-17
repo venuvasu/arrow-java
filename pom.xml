@@ -96,14 +96,14 @@ under the License.
     <dep.junit.jupiter.version>5.12.2</dep.junit.jupiter.version>
     <dep.slf4j.version>2.0.17</dep.slf4j.version>
     <dep.guava-bom.version>33.4.8-jre</dep.guava-bom.version>
-    <dep.netty-bom.version>4.1.119.Final</dep.netty-bom.version>
+    <dep.netty-bom.version>4.1.142.Final</dep.netty-bom.version>
     <dep.grpc-bom.version>1.73.0</dep.grpc-bom.version>
     <dep.protobuf-bom.version>4.30.2</dep.protobuf-bom.version>
-    <dep.jackson-bom.version>2.18.3</dep.jackson-bom.version>
+    <dep.jackson-bom.version>2.23.1</dep.jackson-bom.version>
     <dep.hadoop.version>3.4.1</dep.hadoop.version>
     <dep.fbs.version>25.2.10</dep.fbs.version>
     <dep.avro.version>1.12.0</dep.avro.version>
-    <dep.mockito-bom.version>5.17.0</dep.mockito-bom.version>
+    <dep.mockito-bom.version>5.25.0</dep.mockito-bom.version>
     <arrow.vector.classifier></arrow.vector.classifier>
     <forkCount>2</forkCount>
     <checkstyle.version>10.23.0</checkstyle.version>
@@ -116,15 +116,21 @@ under the License.
     <!-- List of add-opens arg line arguments for tests -->
     <surefire.add-opens.argLine>--add-opens=java.base/java.nio=org.apache.arrow.memory.core,ALL-UNNAMED</surefire.add-opens.argLine>
     <!-- org.apache:apache overrides -->
-    <minimalJavaBuildVersion>11</minimalJavaBuildVersion>
-    <maven.compiler.source>11</maven.compiler.source>
-    <maven.compiler.target>11</maven.compiler.target>
-    <maven.compiler.release>11</maven.compiler.release>
+    <minimalJavaBuildVersion>25</minimalJavaBuildVersion>
+    <maven.compiler.source>25</maven.compiler.source>
+    <maven.compiler.target>25</maven.compiler.target>
+    <maven.compiler.release>25</maven.compiler.release>
     <!--
       Downgrade maven-jar-plugin until https://github.com/codehaus-plexus/plexus-archiver/issues/332
       is addressed
     -->
     <version.maven-jar-plugin>3.2.2</version.maven-jar-plugin>
+    <!-- maven-dependency-plugin 3.8.1 cannot analyze Java 25 class files (major version 69) -->
+    <version.maven-dependency-plugin>3.11.0</version.maven-dependency-plugin>
+    <!-- maven-compiler-plugin 3.14.0 (plexus-java 1.4.0) cannot read Java 25 module descriptors -->
+    <version.maven-compiler-plugin>3.15.0</version.maven-compiler-plugin>
+    <!-- maven-shade-plugin 3.6.0 (ASM 9.7) cannot relocate Java 25 class files -->
+    <version.maven-shade-plugin>3.6.2</version.maven-shade-plugin>
   </properties>
 
   <dependencyManagement>
@@ -347,7 +353,7 @@ under the License.
         <plugin>
           <groupId>org.jacoco</groupId>
           <artifactId>jacoco-maven-plugin</artifactId>
-          <version>0.8.13</version>
+          <version>0.8.14</version>
         </plugin>
 
         <!--This plugin's configuration is used to store Eclipse m2e settings
@@ -733,7 +739,7 @@ under the License.
           </pom>
           <java>
             <googleJavaFormat>
-              <version>1.17.0</version>
+              <version>1.28.0</version>
               <style>GOOGLE</style>
             </googleJavaFormat>
             <licenseHeader>

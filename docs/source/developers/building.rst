@@ -32,7 +32,7 @@ Arrow Java uses the `Maven <https://maven.apache.org/>`_ build system.
 
 Building requires:
 
-* JDK 11+
+* JDK 25+
 * Maven 3+
 
 .. note::

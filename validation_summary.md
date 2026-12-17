@@ -29,7 +29,7 @@
   - jacoco 0.8.13 → 0.8.14.
   - google-java-format (used by Spotless) 1.17.0 → 1.28.0. 1.17.0 fails with `NoSuchMethodError` on JDK 25 javac.
 - **Formatting:** the new formatter re-indents some comments inside `switch` statements. Running `spotless:apply` changed only comment indentation in `vector/.../util/Text.java` and `adapter/avro/.../ArrowToAvroUtils.java`.
-- **Libraries:** Mockito BOM 5.17.0 → 5.25.0 (5.18+ is required for Java 25), Netty BOM 4.1.119.Final → 4.1.142.Final, Jackson BOM 2.18.3 → 2.18.13.
+- **Libraries:** Mockito BOM 5.17.0 → 5.25.0 (5.18+ is required for Java 25), Netty BOM 4.1.119.Final → 4.1.142.Final, Jackson BOM 2.18.3 → 2.23.1 (latest 2.x release on Maven Central; CVE check clean).
 - **CI and docs:**
   - `.env` now uses `JDK=25`.
   - The JDK matrices in `.github/workflows/test.yml` and `rc.yml` now use 25.
@@ -57,7 +57,7 @@
 
 From `mvn dependency:tree -Dincludes=com.fasterxml.jackson.core:jackson-databind`:
 
-- **2.18.13** in arrow-vector, arrow-compression, arrow-tools, arrow-jdbc, flight-core, flight-sql, flight-sql-jdbc-core, flight-sql-jdbc-driver (runtime), flight-integration-tests, arrow-avro, arrow-algorithm and arrow-performance.
+- **2.23.1** in arrow-vector, arrow-compression, arrow-tools, arrow-jdbc, flight-core, flight-sql, flight-sql-jdbc-core, flight-sql-jdbc-driver (runtime), flight-integration-tests, arrow-avro, arrow-algorithm and arrow-performance.
 - Not a dependency of the format and memory modules.
 
 ## Spring Boot 4 follow-up
